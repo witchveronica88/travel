@@ -1,6 +1,6 @@
 /* 어느 여행 페이지든 기본 규칙을 점검한다(이스탄불은 audit.js가 더 자세하다).
    쓰는 법: NODE_PATH=/opt/node-tools/node_modules node .claude/skills/travel-page/check.js haenam
-   보는 것: 글자 토큰·20px 상한, 100dvh·scrollTo 꼼수, 360·800·1280px 가로 스크롤, 다크 모드, 스크립트 오류,
+   보는 것: 글자 토큰·20px 상한·굵기 400/700, 100dvh·scrollTo 꼼수, 360·800·1280px 가로 스크롤, 다크 모드, 스크립트 오류,
    일정 카드(제목 모양·불렛 설명·지도·이동 글 모양·첫 카드 이동 글·시각 사슬), 아이콘 순서(지도 맨 오른쪽), 날짜의 '/' */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -10,9 +10,11 @@ const file = path.resolve(__dirname, '../../..', trip, 'index.html');
   const src = fs.readFileSync(file, 'utf8');
   const css = (src.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
   const warn = [], note = [];
-  const raw = [...css.matchAll(/font-size:\s*([^;}]+)/g)].map(m => m[1].trim()).filter(v => !/^var\(--fs-(xl|l|m|s)\)$/.test(v) && v !== 'inherit');
+  const raw = [...css.matchAll(/font-size:\s*([^;}]+)/g)].map(m => m[1].trim()).filter(v => !/^var\(--fs-(xl|l|m|s|xs|xxs)\)$/.test(v) && v !== 'inherit');
   if (raw.length) warn.push('font-size에 토큰이 아닌 값: ' + [...new Set(raw)].join(', '));
-  const toks = [...css.matchAll(/--fs-(xl|l|m|s)\s*:\s*(\d+)px/g)];
+  const toks = [...css.matchAll(/--fs-(xl|l|m|s|xs|xxs)\s*:\s*(\d+)px/g)];
+  const wts = [...src.matchAll(/font-weight:\s*(\d+)/g)].map(m => m[1]).filter(v => v !== '400' && v !== '700');
+  if (wts.length) warn.push('굵기는 400·700만: ' + [...new Set(wts)].join(', '));
   toks.forEach(m => { if (+m[2] > 20) warn.push(`글자 토큰 --fs-${m[1]} ${m[2]}px (20px 넘음)`); });
   if (/100dvh/.test(src)) warn.push('100dvh를 쓴다');
   if (/scrollTo\(0,\s*1\)/.test(src)) warn.push('scrollTo(0,1) 꼼수를 쓴다');

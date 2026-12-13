@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <title>해남</title>
 <style>
-/* 글자 크기는 4단계 토큰만 쓴다. 가장 큰 글자도 20px을 넘지 않는다 */
-:root{--fs-xl:20px;--fs-l:18px;--fs-m:16px;--fs-s:14px}
+/* 글자 크기는 공통 뼈대 토큰만 쓴다(20·18·16·14·12·10). 가장 큰 글자도 20px을 넘지 않는다 */
+:root{--fs-xl:20px;--fs-l:18px;--fs-m:16px;--fs-s:14px;--fs-xs:12px;--fs-xxs:10px}
 /* ＋ 칸 폭: 날짜(10.25) 한 개가 들어가는 폭. 줄마다 ＋가 같은 세로줄에 선다 */
 :root{--side-w:42px}
 /* 색은 모두 토큰으로 두고 다크 모드 값을 따로 둔다. 강조색은 청록 하나. 밝고 산뜻하게: 옅은 배경 + 맑은 청록 */
-:root{--font:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--bg:#EDF1F4;--card:#FFFFFF;--subtle:#EFF4F5;--disclosure-bg:#EEF8F6;--text:#111827;--muted:#5E6B78;--line:#E3E8EC;--edge:#E0E6EA;--accent:#0A7975;--accent-soft:#E8F6F4;--on-accent:#FFFFFF;--rule:#C5CED5;--weekend:#C62828;--journey-line:#CBD4DA;--shadow:0 1px 2px rgba(16,24,40,.05),0 3px 10px rgba(16,24,40,.05);--radius:16px;--pad:20px;--stick:env(safe-area-inset-top,0px);color-scheme:light dark}
+:root{--font:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--bg:#EDF1F4;--card:#FFFFFF;--subtle:#EFF4F5;--disclosure-bg:#EEF8F6;--text:#111827;--muted:#5E6B78;--line:#E3E8EC;--edge:#E0E6EA;--accent:#0A7975;--accent-soft:#E8F6F4;--on-accent:#FFFFFF;--rule:#C5CED5;--weekend:#C62828;--journey-line:#CBD4DA;--shadow:0 1px 2px rgba(16,24,40,.05),0 3px 10px rgba(16,24,40,.05);--radius:12px;--pad:16px;--stick:env(safe-area-inset-top,0px);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#060809;--card:#1C2226;--subtle:#242B30;--disclosure-bg:#1F2C2D;--text:#EDF0F2;--muted:#A5ADB7;--line:#30373E;--edge:#2C3339;--accent:#4DB6B6;--accent-soft:#1D3536;--on-accent:#0D1012;--rule:#3E464E;--weekend:#FF7B72;--journey-line:#3A434B;--shadow:0 1px 2px rgba(0,0,0,.4)}}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -22,9 +22,9 @@ body{background:var(--bg);color:var(--text);font:var(--fs-m)/1.6 var(--font);let
 button,input{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer}
 button,a,input{-webkit-tap-highlight-color:transparent}
-a{color:var(--accent);text-decoration:none;font-weight:650}
+a{color:var(--accent);text-decoration:none;font-weight:700}
 [hidden]{display:none!important}
-.hotel{color:var(--accent);font-weight:650}
+.hotel{color:var(--accent);font-weight:700}
 .shell{position:relative;width:100%;max-width:720px;margin:0 auto}
 .main{width:100%;padding:env(safe-area-inset-top,0px) 16px calc(84px + env(safe-area-inset-bottom,0px))}
 
@@ -45,17 +45,17 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 
 /* 서브 탭(알약): 여러 줄로 감싸 모두 한눈에 보인다. 가로로 밀지 않는다 */
 .chip-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
-.chip-tab{flex:none;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:var(--fs-s);font-weight:700;line-height:1.35;white-space:nowrap}
+.chip-tab{flex:none;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:var(--fs-s);font-weight:700;line-height:1.35;white-space:nowrap}
 .chip-tab.on{border-color:var(--accent-soft);background:var(--accent-soft);color:var(--accent)}
 
 /* 카드 = 머리 + ＋ 줄 */
 .fold-card{overflow:hidden;overflow:clip;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
 .fold-card+.fold-card{margin-top:16px}
 .fold-head{padding:var(--pad);border-bottom:1px solid var(--line)}
-.fold-title{display:flex;align-items:baseline;gap:10px}
+.fold-title{display:flex;align-items:baseline;gap:12px}
 /* 카드 머리 제목은 강조색 */
 .fold-title h2{min-width:0;margin:0;color:var(--accent);font-size:var(--fs-l);font-weight:700;line-height:1.3}
-.card-badge{margin-left:auto;padding:2px 10px;border-radius:999px;background:var(--subtle);color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums;white-space:nowrap}
+.card-badge{margin-left:auto;padding:4px 12px;border-radius:999px;background:var(--subtle);color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fold-head p{margin:8px 0 0;color:var(--muted);font-size:var(--fs-s);line-height:1.6}
 .empty{margin:0;padding:24px var(--pad);color:var(--muted);text-align:center}
 
@@ -68,15 +68,15 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 
 .row-copy{display:flex;flex:1 1 auto;align-items:baseline;gap:8px;min-width:0}
 .row-title{flex:0 1 auto;min-width:0;font-weight:700}
-.kind{display:inline-block;width:16px;height:16px;margin-right:6px;color:var(--accent);vertical-align:-3px}
+.kind{display:inline-block;width:16px;height:16px;margin-right:8px;color:var(--accent);vertical-align:-3px}
 .kind svg{display:block;width:16px;height:16px}
 .row-sub{flex:1 1 0;min-width:0;overflow:hidden;color:var(--muted);font-size:var(--fs-s);font-weight:400;text-overflow:ellipsis;white-space:nowrap}
 .row-date{flex:none;color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums;white-space:nowrap}
 /* 첫 단계 ＋ 줄: 회색 요약은 잘리지 않게 둘째 줄, 날짜는 오른쪽 위, ＋(다른 화면으로 가는 줄은 ›)는 그 아래 가운데 */
 .row-head.two{align-items:stretch;gap:12px}
 .row-head.two::after{display:none}
-.row-head.two .row-copy{flex-direction:column;align-items:stretch;justify-content:center;gap:2px}
-.row-side{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:var(--side-w)}
+.row-head.two .row-copy{flex-direction:column;align-items:stretch;justify-content:center;gap:4px}
+.row-side{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:var(--side-w)}
 .row-side:has(.row-date){justify-content:space-between}
 .row-side .row-date{line-height:1.6;text-align:center}
 .plus{display:block;flex:none;width:12px;height:12px;margin-bottom:4px;background:linear-gradient(var(--muted),var(--muted)) center/12px 1.5px no-repeat,linear-gradient(var(--muted),var(--muted)) center/1.5px 12px no-repeat}
@@ -87,8 +87,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 /* 준비 체크: 체크하면 이 기기에 저장된다 */
 .check-row{position:relative;display:flex;align-items:flex-start;gap:12px;padding:12px var(--pad);line-height:1.5;cursor:pointer}
 .check-row input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
-.check-box{flex:none;width:22px;height:22px;margin-top:1px;border:1.5px solid var(--rule);border-radius:6px;background:var(--card)}
-.check-box::after{content:"";display:block;width:6px;height:11px;margin:2px auto 0;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0}
+.check-box{flex:none;width:22px;height:22px;margin-top:1px;border:1.5px solid var(--rule);border-radius:8px;background:var(--card)}
+.check-box::after{content:"";display:block;width:6px;height:11px;margin:4px auto 0;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0}
 .check-row input:checked+.check-box{border-color:var(--accent);background:var(--accent)}
 .check-row input:checked+.check-box::after{opacity:1}
 .check-row input:focus-visible+.check-box{outline:2px solid var(--accent);outline-offset:2px}
@@ -108,27 +108,27 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .inner{border-top:1px solid var(--line)}
 .inner>.row-head{padding:12px 0}
 .inner.open>.row-head{position:sticky;top:calc(var(--stick) + var(--row-h,52px));z-index:2;width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad));padding:12px var(--pad);background:var(--disclosure-bg);box-shadow:inset 3px 0 0 var(--accent),0 1px 0 var(--line)}
-.inner-body{margin:12px 0;padding:4px 0 4px 14px;border-left:2px solid var(--line)}
+.inner-body{margin:12px 0;padding:4px 0 4px 12px;border-left:2px solid var(--line)}
 
 /* 펼친 내용 */
 .fold-body p.x,.inner-body p.x{margin:0}
 p.x+p.x{margin-top:8px}
-.ph{display:block;width:100%;aspect-ratio:16/9;margin:12px 0 0;border-radius:10px;background:var(--subtle);object-fit:cover}
+.ph{display:block;width:100%;aspect-ratio:16/9;margin:12px 0 0;border-radius:12px;background:var(--subtle);object-fit:cover}
 .fold-body>.ph:first-child{margin-top:0}
-ul.b,ol.b{margin:0;padding-left:20px}
-ul.b li+li,ol.b li+li{margin-top:6px}
+ul.b,ol.b{margin:0;padding-left:24px}
+ul.b li+li,ol.b li+li{margin-top:8px}
 ul.b li::marker,ol.b li::marker{color:var(--accent)}
-.kv{display:flex;flex-direction:column;gap:10px;margin:0}
+.kv{display:flex;flex-direction:column;gap:12px;margin:0}
 .kv div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}
 .kv dt{color:var(--muted);font-size:var(--fs-s);line-height:1.7}
 .kv dd{min-width:0;margin:0}
 .table-wrap{max-width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:var(--fs-s)}
-th{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);color:var(--muted);font-weight:600;text-align:left}
+th{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);color:var(--muted);font-weight:700;text-align:left}
 td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 .order-label{margin:16px 0 0;color:var(--muted);font-size:var(--fs-s)}
-.order-text{margin:2px 0 0;font-size:var(--fs-xl);font-weight:800;line-height:1.35}
+.order-text{margin:4px 0 0;font-size:var(--fs-xl);font-weight:700;line-height:1.35}
 /* 지도 · 전화 · 일정은 글자 대신 아이콘 */
 .act-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 /* 지도 아이콘은 항상 맨 오른쪽, 일정 날짜는 바로 그 왼쪽 */
@@ -136,57 +136,57 @@ tr:last-child td{border-bottom:0}
 .icon-btn{display:inline-flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--accent)}
 .icon-btn svg{width:20px;height:20px;pointer-events:none}
 .icon-btn.on{border-color:var(--accent);background:var(--accent-soft)}
-.date-btn{display:inline-flex;flex:none;align-items:center;gap:6px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--accent);font-size:var(--fs-s);font-weight:700;font-variant-numeric:tabular-nums}
+.date-btn{display:inline-flex;flex:none;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--accent);font-size:var(--fs-s);font-weight:700;font-variant-numeric:tabular-nums}
 .date-btn svg{width:18px;height:18px;pointer-events:none}
 .text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .text-link::after{content:"\00a0↗"}
 
 /* 일정 */
-.day-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.day-strip button{height:52px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);line-height:1.15}
+.day-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.day-strip button{height:52px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);line-height:1.15}
 .day-weekday,.day-number{display:block}
 .day-weekday{font-size:var(--fs-s);font-weight:700}
-.day-number{color:var(--text);font-size:var(--fs-m);font-weight:800}
+.day-number{color:var(--text);font-size:var(--fs-m);font-weight:700}
 .day-strip button.weekend .day-weekday,.day-strip button.weekend .day-number{color:var(--weekend)}
 .day-strip button.on{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
 .day-strip button.on .day-weekday,.day-strip button.on .day-number{color:var(--on-accent)}
 /* 날 머리는 한 줄: 회색 날짜(11.7 토) · 제목. 위(앱 이름)·아래(첫 카드)와 글자 사이가 똑같이 24px */
-.dayhead{margin:8px 0 21px;text-align:center;font-size:var(--fs-l);font-weight:700;line-height:1.45}
-.day-date{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.dayhead{margin:8px 0 24px;text-align:center;font-size:var(--fs-l);font-weight:700;line-height:1.45}
+.day-date{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
 .tl{display:flex;flex-direction:column}
-.stop{display:flex;flex-direction:column;gap:10px;overflow:hidden;overflow:clip;padding:14px var(--pad);border:1px solid var(--edge);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);scroll-margin-top:16px}
-.stop .hd{display:flex;align-items:baseline;gap:10px}
-.stop .tm{flex:none;color:var(--accent);font-size:var(--fs-l);font-weight:800;font-variant-numeric:tabular-nums}
+.stop{display:flex;flex-direction:column;gap:12px;overflow:hidden;overflow:clip;padding:12px var(--pad);border:1px solid var(--edge);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);scroll-margin-top:16px}
+.stop .hd{display:flex;align-items:baseline;gap:12px}
+.stop .tm{flex:none;color:var(--accent);font-size:var(--fs-l);font-weight:700;font-variant-numeric:tabular-nums}
 .stop h3{flex:1;min-width:0;margin:0;font-size:var(--fs-l);font-weight:700;line-height:1.4}
 .stop-key{margin:0}
 .stop-route{margin:0;color:var(--muted);font-size:var(--fs-s)}
-.stop-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;overflow:hidden;border-radius:10px;background:var(--line)}
+.stop-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:hidden;border-radius:12px;background:var(--line)}
 .stop-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--subtle)}
 .stop-media.one .stop-photo,.stop-media.three .stop-photo:first-child{grid-column:1/-1;aspect-ratio:16/9}
-.stop-foot{display:flex;align-items:center;gap:8px;margin:-2px 0 -4px}
+.stop-foot{display:flex;align-items:center;gap:8px;margin:-4px 0 -4px}
 .stay{flex:1;min-width:0;color:var(--muted);font-size:var(--fs-s)}
 .stop-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto}
-.stop-choose{margin:4px calc(-1*var(--pad)) -14px;border-top:1px solid var(--line)}
+.stop-choose{margin:4px calc(-1*var(--pad)) -12px;border-top:1px solid var(--line)}
 /* 일정 카드에 붙은 이동 정보: 카드 맨 아래, 카드 폭을 꽉 채운 ＋ 줄 */
-.stop-more{margin:4px calc(-1*var(--pad)) -14px;border-top:1px solid var(--line)}
+.stop-more{margin:4px calc(-1*var(--pad)) -12px;border-top:1px solid var(--line)}
 .stop:has(.stop-more) .stop-choose{margin-bottom:0}
-.stop:has(.stop-choose:not([hidden]))>.stop-more{margin-top:-10px}
-.stop-link{display:flex;align-items:baseline;gap:8px;width:100%;min-height:44px;padding:11px var(--pad);border:0;border-top:1px solid var(--line);background:transparent;color:var(--text);text-align:left}
+.stop:has(.stop-choose:not([hidden]))>.stop-more{margin-top:-12px}
+.stop-link{display:flex;align-items:baseline;gap:8px;width:100%;min-height:44px;padding:12px var(--pad);border:0;border-top:1px solid var(--line);background:transparent;color:var(--text);text-align:left}
 .stop-link:first-child{border-top:0}
 .stop-link strong{flex:1;min-width:0;font-weight:700}
 .stop-link span{flex:none;color:var(--muted);font-size:var(--fs-s)}
 .stop.hit{outline:2px solid var(--accent);outline-offset:2px}
 /* 이동 글: 첫 줄 출발 시각, 둘째 줄부터 회색 설명. 오른쪽도 왼쪽 들여쓰기(30px + 점선 2px + 14px)만큼 비운다 */
-.journey{display:flex;align-items:stretch;gap:14px;padding:0 46px 0 30px}
+.journey{display:flex;align-items:stretch;gap:12px;padding:0 46px 0 30px}
 .journey::before{content:"";flex:none;border-left:2px dashed var(--journey-line)}
-.journey p{margin:0;padding:14px 0;color:var(--muted);line-height:1.5}
+.journey p{margin:0;padding:12px 0;color:var(--muted);line-height:1.5}
 .journey strong{display:block;color:var(--text)}
 .pn{display:flex;justify-content:space-between;margin-top:8px}
-.pn button{min-height:44px;padding:10px 4px;border:0;background:transparent;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.pn button{min-height:44px;padding:12px 4px;border:0;background:transparent;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
 
 /* 아래 고정 탭 바: 바닥에 딱 붙인다. 둥근 모서리 없이 위쪽 가는 선 하나, 홈 바 영역만큼 안쪽 여백 */
 nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:0 max(0px,calc((100% - 720px)/2)) env(safe-area-inset-bottom,0px);border-top:1px solid var(--line);background:var(--card)}
-nav button{display:flex;min-height:60px;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;color:var(--muted);font-size:var(--fs-s);font-weight:700}
+nav button{display:flex;min-height:60px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:var(--muted);font-size:var(--fs-s);font-weight:700}
 nav button svg{width:21px;height:21px}
 nav button.on{color:var(--accent)}
 @media(min-width:700px){.day-strip{grid-template-columns:repeat(12,minmax(0,1fr))}}
@@ -197,19 +197,20 @@ nav button.on{color:var(--accent)}
 .tkh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
 .tkh h3{margin:0;font-size:var(--fs-m);font-weight:700}
 .tkh span{flex:none;color:var(--muted);font-size:var(--fs-s)}
-.tkr{display:flex;align-items:baseline;gap:12px;padding:2px 0}
-.tkr time{flex:none;width:52px;color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.tkr{display:flex;align-items:baseline;gap:12px;padding:4px 0}
+.tkr time{flex:none;width:52px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
 .tkn{margin:4px 0 0;color:var(--muted);font-size:var(--fs-s)}
 .check-note{display:block;color:var(--muted);font-size:var(--fs-s)}
 /* 펼친 내용은 한 단계: 덩어리 사이 12px */
 .fold-body>*+*,.fold-body>*+p.x,.fold-body>*+ul.b,.fold-body>*+ol.b{margin-top:12px}
 .fold-body>.tk+.tk{margin-top:0}
-.fold-body>.sec{margin:20px 0 0;color:var(--muted);font-size:var(--fs-s);font-weight:700;line-height:1.4}
+.fold-body>.sec{margin:24px 0 0;color:var(--muted);font-size:var(--fs-s);font-weight:700;line-height:1.4}
 .fold-body>.sec:first-child{margin-top:0}
-.fold-body>.sec+*,.fold-body>.sec+p.x,.fold-body>.sec+ul.b,.fold-body>.sec+ol.b{margin-top:6px}
+.fold-body>.sec+*,.fold-body>.sec+p.x,.fold-body>.sec+ul.b,.fold-body>.sec+ol.b{margin-top:8px}
 /* 해남은 탭이 셋(첫째날 · 둘째날 · 체크리스트) */
 nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 </head>
@@ -390,22 +391,22 @@ day("d1107","2026.11","07","토요일","해남","우수영 · 대흥사 · 땅�
   s("15:35","숙소 체크인",{img:"i07",move:"14:40 출발 · 차로 약 55분",stay:"1시간 15분",key:["땅끝비치모텔에 차와 짐을 두고 쉰다.","다음 날 07:15에 바로 출발하니 자기 전에 짐을 차에 실어 둔다."],n:"땅끝비치모텔",t:"땅끝비치모텔",rel:["p1"]}),
   s("17:00","땅끝전망대",{move:"16:50 출발 · 도보·모노레일 약 10분",stay:"15분",key:["갈두산 꼭대기에서 다도해를 내려다본다.","모노레일(왕복 6,000원)로 오르내렸다."],img:"i05",n:"해남 땅끝전망대",t:"해남 땅끝전망대",rel:["t1"]}),
   s("17:25","땅끝탑",{top:1,move:"17:15 출발 · 도보 약 10분",stay:"15분",key:["한반도 육지의 맨 끝이다.","해 지는 시각(17:36 전후)과 겹쳐 노을과 함께 본다.","전망대로 돌아가 모노레일을 타고 내려왔다."],img:"i06",n:"해남 땅끝탑",t:"해남 땅끝탑",rel:["t2"]}),
-  s("17:55","저녁식사",{img:"i08",chg:1,move:"17:40 출발 · 도보·모노레일 약 15분",stay:"1시간 15분",key:["땅끝항 앞 횟집에서 저녁을 먹는다."],n:"맴섬횟집",t:"맴섬횟집",rel:["f15"]})
+  s("17:55","저녁식사",{img:"i08",move:"17:40 출발 · 도보·모노레일 약 15분",stay:"1시간 15분",key:["땅끝항 앞 횟집에서 저녁을 먹는다."],n:"맴섬횟집",t:"맴섬횟집",rel:["f15"]})
 ]);
 
 day("d1108","2026.11","08","일요일","목포","일출 · 녹우당 · 케이블카 · 원도심","땅끝 일출 뒤 목포","07:00 땅끝 일출 · 22:45 동탄 도착",[
   s("07:00","땅끝 일출",{stay:"15분",key:["06:40에 숙소에서 걸어 나간다(약 10분).","어두울 때 땅끝탑 데크길로는 가지 않는다.","해 뜨는 것을 보고 07:15에 차로 출발한다."],img:"i09",n:"해남 맴섬",t:"해남 맴섬",rel:["t3"]}),
-  s("07:20","아침식사",{img:"i28",chg:1,move:"07:15 출발 · 차로 약 5분",stay:"40분",key:["땅끝 근처 길가 기사식당에서 아침을 먹는다."],n:"본동기사식당",t:"본동기사식당",rel:["f17"]}),
+  s("07:20","아침식사",{img:"i28",move:"07:15 출발 · 차로 약 5분",stay:"40분",key:["땅끝 근처 길가 기사식당에서 아침을 먹는다."],n:"본동기사식당",t:"본동기사식당",rel:["f17"]}),
   s("08:45","녹우당",{move:"08:00 출발 · 차로 약 45분",stay:"1시간 30분",key:["고산 윤선도 집안인 해남 윤씨 종가의 옛집이다.","옆 고산윤선도박물관 안까지 둘러봤다."],n:"해남윤씨녹우당",t:"해남윤씨녹우당",rel:["u3"]}),
   s("11:20","주유",{noPhoto:1,move:"10:15 출발 · 차로 약 1시간 5분",stay:"5분",key:["렌터카가 알려 준 목포역 근처 해안주유소에서 기름을 가득 채운다."],n:"해안주유소 목포",t:"해안주유소 목포"}),
   s("11:35","노적봉",{img:"i16",move:"11:25 출발 · 차로 약 10분",stay:"25분",key:["이순신 장군 전설이 있는 유달산 입구의 큰 바위다.","렌터카를 반납하기 전에 차로 들러 입구 주변을 봤다."],n:"목포 유달산 노적봉",t:"목포 유달산 노적봉",rel:["k5"]}),
   s("12:05","렌터카 반납",{img:"i17",move:"12:00 출발 · 차로 약 5분",stay:"5분",key:["호남동 139 주차장에 차를 대고, 키는 사무실 앞 무인키박스에 넣었다."],n:"롯데렌터카 목포KTX지점",t:"롯데렌터카 목포KTX지점",rel:["m3"]}),
-  s("12:15","점심식사",{img:"i29",chg:1,move:"12:10 출발 · 도보 약 5분",stay:"25분",key:["목포식 간짜장인 중깐으로 점심을 먹었다."],n:"중화루",t:"중화루",rel:["f19"]}),
+  s("12:15","점심식사",{img:"i29",move:"12:10 출발 · 도보 약 5분",stay:"25분",key:["목포식 간짜장인 중깐으로 점심을 먹었다."],n:"중화루",t:"중화루",rel:["f19"]}),
   s("12:45","근대역사문화거리",{move:"12:40 출발 · 도보 약 5분",stay:"20분",key:["100년 넘은 근대 건물을 밖에서 보며 걷는다."],img:"i12",n:"목포근대역사관 1관",t:"목포근대역사관 1관",rel:["k2"]}),
   s("13:10","성옥기념관",{move:"13:05 출발 · 도보 약 5분",stay:"30분",key:["성옥 선생이 모은 근현대 미술 작품과 고미술품·도자기를 본다.","입장은 무료다."],n:"성옥기념관",t:"성옥기념관",rel:["k6"]}),
   s("13:50","시화골목",{move:"13:40 출발 · 도보 약 10분",stay:"45분",key:["영화 <1987> 촬영지인 연희네슈퍼와 시화골목을 걷는다.","가파른 오르막을 천천히 올라 보리마당 골목길에서 항구를 내려다본다."],img:"i13",n:"목포 연희네슈퍼",t:"목포 연희네슈퍼",rel:["k3","k4"]}),
   s("14:45","목포해상케이블카",{move:"14:35 출발 · 택시 약 10분",stay:"1시간 30분",key:["바다를 건너 유달산과 고하도를 잇는 케이블카를 왕복으로 탄다.","고하도에서 내려 전망대까지 산책한다.","일요일이라 기다리는 시간을 넉넉히 잡는다."],img:"i11",n:"목포해상케이블카 북항승강장",t:"목포해상케이블카 북항승강장",rel:["k1"]}),
-  s("16:25","저녁식사",{img:"i30",chg:1,move:"16:15 출발 · 택시 약 10분",stay:"1시간 30분",key:["목포역 근처 갈비집에서 저녁을 먹었다."],n:"곰집갈비",t:"곰집갈비",rel:["f18"]}),
+  s("16:25","저녁식사",{img:"i30",move:"16:15 출발 · 택시 약 10분",stay:"1시간 30분",key:["목포역 근처 갈비집에서 저녁을 먹었다."],n:"곰집갈비",t:"곰집갈비",rel:["f18"]}),
   s("18:00","야경 산책",{img:"i31",move:"17:55 출발 · 도보 약 5분",stay:"1시간 35분",key:["목포역 근처에서 야경을 보며 걸었다."],n:"목포역",t:"목포역"}),
   s("19:40","목포역",{noPhoto:1,move:"19:35 출발 · 도보 약 5분",key:["소영은 19:55 열차로 송도에 따로 돌아간다.","은영·은경·은선은 20:22 KTX를 기다린다."],n:"목포역",t:"목포역"}),
   s("20:22","KTX 출발",{img:"i24",key:["은영·은경·은선이 함께 KTX-산천 632를 탄다(예매 완료)."],n:"목포역",t:"목포역"}),
