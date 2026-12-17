@@ -171,6 +171,33 @@ nav button.on{color:var(--accent)}
 .fold-body>.sec:first-child{margin-top:0}
 .fold-body>.sec+*,.fold-body>.sec+p.x,.fold-body>.sec+ul.b,.fold-body>.sec+ol.b{margin-top:8px}
 img[src^="data:,"]{visibility:hidden}
+/* 태블릿·넓은 화면. 휴대폰(760px 미만)은 그대로 둔다 */
+/* 760px 이상(세로 태블릿): 카드 안쪽 여백을 넓히고, 사진 있는 일정 카드는 글 왼쪽 · 사진 오른쪽 */
+@media(min-width:760px){
+:root{--pad:24px}
+.stop:has(>.stop-media){display:grid;grid-template-columns:minmax(0,1fr) 40%;column-gap:24px;align-items:start}
+.stop:has(>.stop-media)>*{grid-column:1}
+.stop:has(>.stop-media)>.stop-media{grid-column:2;grid-row:1/span 4}
+.stop:has(>.stop-media)>.stop-media.two{grid-template-columns:minmax(0,1fr)}
+.stop:has(>.stop-media)>.stop-media.one .stop-photo{aspect-ratio:4/3}
+.stop:has(>.stop-media)>.stop-foot{align-self:end}
+.stop:has(>.stop-media)>.stop-more{grid-column:1/-1}
+}
+/* 1000px 이상(가로 태블릿·컴퓨터): 본문 폭 1100px. 장소·맛집·정보의 ＋ 줄은 2열(펼친 줄은 한 줄 전체), 펼친 내용은 글 왼쪽 · 사진 오른쪽 */
+@media(min-width:1000px){
+.shell{max-width:1100px}
+nav{padding-left:max(0px,calc((100% - 1100px)/2));padding-right:max(0px,calc((100% - 1100px)/2))}
+.main{padding-left:24px;padding-right:24px}
+.fold-card:has(>.fold){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fold-card:has(>.fold)>.fold-head{grid-column:1/-1;border-bottom:0}
+.fold-card:has(>.fold)>.fold{border-top:1px solid var(--line);box-shadow:1px 0 0 var(--line)}
+.fold-card:has(>.fold)>.fold.open{grid-column:1/-1;box-shadow:inset 3px 0 0 var(--accent)}
+.fold-body:has(>.ph:first-child:not(.portrait)){display:grid;grid-template-columns:minmax(0,1fr) 40%;column-gap:24px;align-items:start}
+.fold-body:has(>.ph:first-child:not(.portrait))>*{grid-column:1}
+.fold-body:has(>.ph:first-child:not(.portrait))>.ph:first-child{grid-column:2;grid-row:1/span 40;aspect-ratio:4/3;margin-bottom:0}
+.fold-body:has(>.ph:first-child:not(.portrait))>.ph:first-child+*{margin-top:0}
+.fold-body>*{max-width:720px}
+}
 </style>
 </head>
 <body>
