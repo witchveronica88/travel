@@ -631,10 +631,22 @@ function toggleRow(button){
   else{backToRow(box,button);body.hidden=true;body.innerHTML="";openRows.delete(key);box.classList.remove("open")}
   button.setAttribute("aria-expanded",String(opening));
 }
+/* ---------- 뒤로 가기 ---------- 탭을 옮길 때마다 브라우저 기록을 한 칸 쌓아, 휴대폰의 뒤로 가기가 앞 탭의 보던 자리로 돌아간다. 돌아갈 곳이 없으면 사이트를 나간다 */
+function step(next){
+  if(!VIEWS[next]||next===tab)return;
+  const from={tab,y:window.scrollY};
+  scrollByView[tab]=from.y;tab=next;render(true,false);
+  try{history.replaceState({app:from},"");history.pushState({app:{tab,y:null}},"")}catch(_){}
+}
+window.addEventListener("popstate",ev=>{
+  const s=ev.state&&ev.state.app;if(!s||!VIEWS[s.tab])return;
+  tab=s.tab;render(false,false);
+  requestAnimationFrame(()=>window.scrollTo(0,s.y==null?scrollByView[tab]||0:s.y));
+});
 document.addEventListener("click",ev=>{
   const row=ev.target.closest("[data-row]");if(row){toggleRow(row);return}
-  const day=ev.target.closest("[data-day]");if(day){ev.preventDefault();scrollByView[tab]=window.scrollY;tab=DAY_TAB[day.dataset.day];render(true,false);return}
-  const t=ev.target.closest("[data-tab]");if(t){scrollByView[tab]=window.scrollY;tab=t.dataset.tab;render(true,false)}
+  const day=ev.target.closest("[data-day]");if(day){ev.preventDefault();step(DAY_TAB[day.dataset.day]);return}
+  const t=ev.target.closest("[data-tab]");if(t)step(t.dataset.tab)
 });
 document.addEventListener("change",ev=>{const c=ev.target.closest("input[data-check]");if(!c)return;if(c.checked)checks[c.dataset.check]=true;else delete checks[c.dataset.check];store.set(CHECKS_KEY,checks);renderBody()});
 window.addEventListener("scroll",()=>{scrollByView[tab]=window.scrollY},{passive:true});
