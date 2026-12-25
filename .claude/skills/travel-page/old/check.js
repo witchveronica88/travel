@@ -45,7 +45,7 @@ const file = path.resolve(__dirname, '../../../..', trip, 'index.html');
         if (!st.key || !String(st.key).trim()) o.push('설명(key) 없음: ' + tag);
         else if (!Array.isArray(st.key)) o.push('설명은 불렛 배열로: ' + tag);
         [].concat(st.key || []).forEach(k => { if ((String(k).match(/다\. (?!대중교통|택시|도보|차로)/g) || []).length) o.push('한 불렛에 문장이 여럿: ' + tag + ' → ' + String(k).slice(0, 30)); if (/(하기|함|음)\.$/.test(String(k).trim())) o.push('메모체(~하기·~함) 대신 ~한다·~이다: ' + tag + ' → ' + String(k).slice(-20)); });
-        if (!st.q && !st.map && !st.n) o.push('지도 없음: ' + tag);
+        if (!st.q && !st.map && !st.n && !/^집 /.test(st.title || st.t || '')) o.push('지도 없음: ' + tag);
         if (i === 0 && st.move) o.push('첫 카드 위에는 이동 글을 두지 않는다: ' + tag);
         if (st.move && !/^(\d{1,2}:\d{2} 출발 · )?((대중교통|택시|도보|차로|KTX|SRT|열차|배|페리|비행기|버스|공항버스|공항리무진|지하철|트램|셔틀|케이블카|도보·모노레일) 약 [\d~시간분 ]+( · )?)+$/.test(st.move.trim()) && !st.moveOnly) o.push('이동 글은 수단과 시간만(예: 09:50 출발 · 차로 약 50분): ' + tag + ' → ' + st.move);
         if (i > 0 && st.move && !/\d{1,2}\.\d{1,2}\s+\d/.test(String(st.moveAt || '')) && !/비행기/.test(st.move)) {

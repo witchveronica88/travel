@@ -73,7 +73,7 @@ const chromium = require('../browser.js')();
       if (/[:(]/.test(s.title)) warn.push(`${tag}: 제목에 콜론·괄호를 쓰지 않는다(설명은 key로)`);
       if (s.key && !Array.isArray(s.key)) warn.push(`${tag}: key는 불렛 배열로 쓴다`);
       [].concat(s.key || []).forEach(k => { if ((String(k).match(/다\. (?!대중교통|택시|도보|차로)/g) || []).length) warn.push(`${tag}: 한 불렛에 문장이 여럿이다 → ${String(k).slice(0, 40)}`); });
-      if (!s.q && !s.map) todo.push(`${d.id} ${s.time} "${s.title}": 일정 카드에 지도 없음`);
+      if (!s.q && !s.map && !/^집 /.test(s.title)) todo.push(`${d.id} ${s.time} "${s.title}": 일정 카드에 지도 없음`);
       if (!s.key || !String(s.key).trim()) todo.push(`${d.id} ${s.time} "${s.title}": 일정 카드에 설명(key) 없음`);
     }));
     DAYS.forEach(d => d.blocks[0].i.forEach(s => [...(s.rel || []), ...(s.placeId ? [s.placeId] : [])].forEach(id => { if (!BY[id]) warn.push(`${d.id} "${s.title}": 연결한 id가 없다 → ${id}`); })));
