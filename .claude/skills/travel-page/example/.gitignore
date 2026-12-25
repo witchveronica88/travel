@@ -1,0 +1,5 @@
+# build.js가 만드는 파일. 본보기는 데이터만 둔다
+index.html
+sw.js
+manifest.webmanifest
+icon-*.png

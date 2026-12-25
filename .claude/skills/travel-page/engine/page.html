@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 이 파일은 build.js가 만든다. 직접 고치지 않는다: trip.js · cards.js · photos/ 를 고치고 build.js를 돌린다 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EDF1F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060809" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<meta name="version" content="{{VERSION}}">
+<title>{{TITLE}}</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<style>
+{{CSS}}</style>
+</head>
+<body>
+<div class="shell">
+<section id="search-panel" class="searchbar" aria-label="전체 검색" hidden><div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="일정, 장소, 맛집, 정보 통합 검색" autocomplete="off" aria-label="일정, 장소, 맛집, 정보 통합 검색"><button id="qx" type="button" aria-label="검색어 지우기" hidden>×</button></div></section>
+<main id="main" class="main"></main>
+</div>
+<nav id="nav" aria-label="메뉴"></nav>
+<script>
+const DATA={{DATA}};
+</script>
+<script>
+{{JS}}</script>
+</body>
+</html>

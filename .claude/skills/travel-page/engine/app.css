@@ -1,0 +1,218 @@
+/* 모든 여행 페이지가 함께 쓰는 모양. 여행마다 따로 고치지 않는다(색만 trip.js의 accent로 바꾼다).
+   이스탄불(2026.10)·해남(2026.11)에서 정한 모양 그대로다. 여기를 고치면 build.js --all 로 모든 여행을 다시 만든다. */
+
+/* 글자 크기는 공통 뼈대 토큰만 쓴다(20·18·16·14·12·10). 가장 큰 글자도 20px을 넘지 않는다 */
+:root{--fs-xl:20px;--fs-l:18px;--fs-m:16px;--fs-s:14px;--fs-xs:12px;--fs-xxs:10px}
+/* ＋ 칸 폭: 날짜(10.25) 한 개가 들어가는 폭. 줄마다 ＋가 같은 세로줄에 선다 */
+:root{--side-w:42px}
+/* 색은 모두 토큰으로 두고 다크 모드 값을 따로 둔다. 강조색은 하나. 밝고 산뜻하게: 옅은 회색 배경 + 흰 카드 */
+:root{--font:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--bg:#EDF1F4;--card:#FFFFFF;--subtle:#EFF4F5;--disclosure-bg:#EEF8F6;--text:#111827;--muted:#5E6B78;--line:#E3E8EC;--edge:#E0E6EA;--accent:#0A7975;--accent-soft:#E8F6F4;--on-accent:#FFFFFF;--rule:#C5CED5;--weekend:#C62828;--journey-line:#CBD4DA;--shadow:0 1px 2px rgba(16,24,40,.05),0 3px 10px rgba(16,24,40,.05);--radius:12px;--pad:16px;--stick:env(safe-area-inset-top,0px);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#060809;--card:#1C2226;--subtle:#242B30;--disclosure-bg:#1F2C2D;--text:#EDF0F2;--muted:#A5ADB7;--line:#30373E;--edge:#2C3339;--accent:#4DB6B6;--accent-soft:#1D3536;--on-accent:#0D1012;--rule:#3E464E;--weekend:#FF7B72;--journey-line:#3A434B;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg)}
+/* 스크롤은 브라우저 기본 그대로 둔다. 화면 높이를 dvh로 묶거나 스크롤하는 동안 위치를 코드로 고치지 않는다 */
+html,body{width:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:var(--fs-m)/1.6 var(--font);letter-spacing:-.01em;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+button,a,input{-webkit-tap-highlight-color:transparent}
+a{color:var(--accent);text-decoration:none;font-weight:700}
+[hidden]{display:none!important}
+/* 숙소 이름은 글 속에서도 강조색 */
+.hotel{color:var(--accent);font-weight:700}
+.shell{position:relative;width:100%;max-width:720px;margin:0 auto}
+.main{width:100%;padding:env(safe-area-inset-top,0px) 16px calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* 맨 위 앱 이름: 가운데, 양옆 가는 두 줄. 위에 고정하지 않는다 */
+.brand{display:flex;justify-content:center;padding:12px 0}
+.brand h1{display:flex;align-items:center;gap:12px;margin:0;font-size:var(--fs-l);font-weight:700;line-height:1.4;letter-spacing:.04em}
+.brand h1::before,.brand h1::after{content:"";width:36px;height:4px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+
+/* 검색창: 그 탭 화면 맨 위에 하나 */
+.searchbar{margin:0 0 8px}
+.searchwrap{position:relative;display:flex;align-items:center;min-height:48px;padding:0 4px 0 42px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.searchwrap:focus-within{border-color:var(--accent)}
+.searchwrap svg{position:absolute;top:50%;left:14px;width:20px;height:20px;color:var(--muted);transform:translateY(-50%)}
+.searchwrap input{flex:1;min-width:0;height:46px;border:0;outline:0;background:transparent;font-size:var(--fs-m)}
+.searchwrap input::placeholder{color:var(--muted)}
+.searchwrap button{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:var(--fs-xl);line-height:1}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+
+/* 서브 탭(알약): 여러 줄로 감싸 모두 한눈에 보인다. 가로로 밀지 않는다 */
+.chip-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.chip-tab{flex:none;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:var(--fs-s);font-weight:700;line-height:1.35;white-space:nowrap}
+.chip-tab.on{border-color:var(--accent-soft);background:var(--accent-soft);color:var(--accent)}
+
+/* 카드 = 머리 + ＋ 줄 */
+.fold-card{overflow:hidden;overflow:clip;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.fold-card+.fold-card{margin-top:16px}
+.fold-head{padding:var(--pad);border-bottom:1px solid var(--line)}
+.fold-title{display:flex;align-items:baseline;gap:12px}
+/* 카드 머리 제목은 강조색 */
+.fold-title h2{min-width:0;margin:0;color:var(--accent);font-size:var(--fs-l);font-weight:700;line-height:1.3}
+.card-badge{margin-left:auto;padding:4px 12px;border-radius:999px;background:var(--subtle);color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fold-head p{margin:8px 0 0;color:var(--muted);font-size:var(--fs-s);line-height:1.6}
+.empty{margin:0;padding:24px var(--pad);color:var(--muted);text-align:center}
+
+.fold,.check-row{border-top:1px solid var(--line)}
+.fold-head+.fold,.fold-head+.check-row,.fold-list>:first-child{border-top:0}
+/* ＋ 줄: 왼쪽 위 이름, 둘째 줄 회색 요약(잘리지 않게), 오른쪽 위 날짜, 그 아래 가운데 ＋(다른 화면으로 가는 줄은 ›) */
+.row-head{display:flex;align-items:stretch;gap:12px;width:100%;min-height:52px;padding:12px var(--pad);border:0;background:transparent;color:var(--text);text-align:left;line-height:1.4}
+.row-copy{display:flex;flex:1 1 auto;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;min-width:0}
+.row-title{flex:0 1 auto;min-width:0;font-weight:700}
+.row-sub{min-width:0;color:var(--muted);font-size:var(--fs-s);font-weight:400}
+.kind{display:inline-block;width:16px;height:16px;margin-right:8px;color:var(--accent);vertical-align:-3px}
+.kind svg{display:block;width:16px;height:16px}
+.row-side{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:var(--side-w)}
+.row-side:has(.row-date){justify-content:space-between}
+.row-date{flex:none;color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums;line-height:1.6;text-align:center;white-space:nowrap}
+.plus{display:block;flex:none;width:12px;height:12px;margin-bottom:4px;background:linear-gradient(var(--muted),var(--muted)) center/12px 1.5px no-repeat,linear-gradient(var(--muted),var(--muted)) center/1.5px 12px no-repeat}
+.row-side:not(:has(.row-date)) .plus{margin-bottom:0}
+.open>.row-head .plus{background-size:12px 1.5px,1.5px 0}
+.go-mark{color:var(--muted);font-size:var(--fs-l);line-height:1}
+
+/* 펼친 표시는 어느 화면에서든 같다: ＋ → －, 제목 줄 옅은 배경, 왼쪽 끝 강조색 막대. 제목은 위에 붙어 있다 */
+.fold.open{box-shadow:inset 3px 0 0 var(--accent)}
+.fold.open>.row-head{position:sticky;top:var(--stick);z-index:3;background:var(--disclosure-bg);box-shadow:inset 3px 0 0 var(--accent),0 1px 0 var(--line)}
+/* 펼친 내용은 한 단계로 다 보인다: 덩어리 사이 12px, 제목 있는 덩어리는 위에 회색 작은 제목 */
+.fold-body{padding:16px var(--pad)}
+.fold-body p.x{margin:0}
+p.x+p.x{margin-top:8px}
+.fold-body>*+*,.fold-body>*+p.x,.fold-body>*+ul.b,.fold-body>*+ol.b{margin-top:12px}
+.fold-body>.sec{margin:24px 0 0;color:var(--muted);font-size:var(--fs-s);font-weight:700;line-height:1.4}
+.fold-body>.sec:first-child{margin-top:0}
+.fold-body>.sec+*,.fold-body>.sec+p.x,.fold-body>.sec+ul.b,.fold-body>.sec+ol.b{margin-top:8px}
+.fold-body>:last-child{margin-bottom:0}
+.ph{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:var(--subtle);object-fit:cover}
+/* 세로로 긴 상품 사진은 잘리지 않게 그대로 보여 준다 */
+.ph.portrait{width:auto;max-width:72%;aspect-ratio:auto;margin-left:auto;margin-right:auto;background:none;object-fit:contain}
+ul.b,ol.b{margin:0;padding-left:24px}
+ul.b li+li,ol.b li+li{margin-top:8px}
+ul.b li::marker,ol.b li::marker{color:var(--accent)}
+.kv{display:flex;flex-direction:column;gap:12px;margin:0}
+.kv div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}
+.kv dt{color:var(--muted);font-size:var(--fs-s);line-height:1.7}
+.kv dd{min-width:0;margin:0}
+.table-wrap{max-width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-s)}
+th{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);color:var(--muted);font-weight:700;text-align:left}
+td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+/* 주문할 때 보여주는 현지어: 꼭 커야 하는 글자라 20px */
+.order-text{margin:0;font-size:var(--fs-xl);font-weight:700;line-height:1.35}
+/* 열차 승차권: 시각–역 두 열 */
+.tk{padding:12px 0;border-top:1px solid var(--line)}
+.tk:first-child{padding-top:0;border-top:0}
+.fold-body>.tk+.tk{margin-top:0}
+.tkh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.tkh h3{margin:0;font-size:var(--fs-m);font-weight:700}
+.tkh span{flex:none;color:var(--muted);font-size:var(--fs-s)}
+.tkr{display:flex;align-items:baseline;gap:12px;padding:4px 0}
+.tkr time{flex:none;width:52px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.tkn{margin:4px 0 0;color:var(--muted);font-size:var(--fs-s)}
+/* 지도 · 내비 · 전화 · 일정은 글자 대신 아이콘. 맨 아래 오른쪽에 두고 지도는 항상 맨 오른쪽 */
+.act-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.act-row.end{justify-content:flex-end}
+.icon-btn{display:inline-flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--accent)}
+.icon-btn svg{width:20px;height:20px;pointer-events:none}
+.date-btn{display:inline-flex;flex:none;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--accent);font-size:var(--fs-s);font-weight:700;font-variant-numeric:tabular-nums}
+.date-btn svg{width:18px;height:18px;pointer-events:none}
+.text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.text-link::after{content:"\00a0↗"}
+
+/* 일정 */
+/* 날짜 줄: 휴대폰은 한 줄에 7칸(날이 7일보다 적으면 그만큼), 넓은 화면은 한 줄에 다 */
+.day-strip{display:grid;grid-template-columns:repeat(var(--cols,7),minmax(0,1fr));gap:4px}
+.day-strip button{position:relative;height:52px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);line-height:1.15}
+/* 360px에서 한 칸이 43px이라 누르는 곳만 옆 틈까지 넓힌다 */
+.day-strip button::after{content:"";position:absolute;inset:0 -2px}
+.day-weekday,.day-number{display:block}
+.day-weekday{font-size:var(--fs-s);font-weight:700}
+.day-number{color:var(--text);font-size:var(--fs-m);font-weight:700}
+.day-strip button.weekend .day-weekday,.day-strip button.weekend .day-number{color:var(--weekend)}
+.day-strip button.on{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.day-strip button.on .day-weekday,.day-strip button.on .day-number{color:var(--on-accent)}
+/* 날 머리: 긴 여행은 두 줄(강조색 날짜 / 제목), 짧은 여행은 한 줄(회색 11.7 토 · 제목) */
+.dayhead{margin:16px 0;text-align:center}
+.dayhead p{margin:0;font-size:var(--fs-l);line-height:1.45}
+.day-date{color:var(--accent);font-weight:700}
+.day-title{font-weight:700}
+.dayhead.one{margin:8px 0 24px;font-size:var(--fs-l);font-weight:700;line-height:1.45}
+.dayhead.one .day-date{color:var(--muted);font-variant-numeric:tabular-nums}
+.tl{display:flex;flex-direction:column}
+.stop{display:flex;flex-direction:column;gap:12px;overflow:hidden;overflow:clip;padding:12px var(--pad);border:1px solid var(--edge);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);scroll-margin-top:16px}
+.stop .hd{display:flex;align-items:baseline;gap:12px}
+.stop .tm{flex:none;color:var(--accent);font-size:var(--fs-l);font-weight:700;font-variant-numeric:tabular-nums}
+.stop .hd h3{flex:1;min-width:0;margin:0;font-size:var(--fs-l);font-weight:700;line-height:1.4}
+/* 아직 정하지 못한 끼니·일정은 빨간 제목 */
+.stop .hd h3.tbd{color:var(--weekend)}
+.stop-key{margin:0}
+.stop-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:hidden;border-radius:12px;background:var(--line)}
+.stop-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--subtle)}
+.stop-media.one .stop-photo,.stop-media.three .stop-photo:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.stop-foot{display:flex;align-items:center;gap:8px;margin:-4px 0 -4px}
+.stay{flex:1;min-width:0;color:var(--muted);font-size:var(--fs-s)}
+.stop-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto}
+.stop>.act-row{margin:0}
+/* 일정 카드에 붙은 장소 · 맛집 · 이동 정보: 카드 맨 아래, 카드 폭을 꽉 채운 ＋ 줄 */
+.stop-more{margin:4px calc(-1*var(--pad)) -12px;border-top:1px solid var(--line)}
+.stop.hit{outline:2px solid var(--accent);outline-offset:2px}
+/* 이동 글: 첫 줄 출발 시각, 둘째 줄부터 회색 설명. 오른쪽도 왼쪽 들여쓰기(30px + 점선 2px + 14px)만큼 비운다 */
+.journey{display:flex;align-items:stretch;gap:12px;padding:0 46px 0 30px}
+.journey::before{content:"";flex:none;border-left:2px dashed var(--journey-line)}
+/* 같은 곳에서 이어지는 카드 사이: 글 없이 점선만 */
+.journey:empty{height:24px}
+.journey p{margin:0;padding:12px 0;color:var(--muted);line-height:1.5}
+.journey strong{display:block;color:var(--text)}
+.pn{display:flex;justify-content:space-between;margin-top:8px}
+.pn button{min-width:44px;min-height:44px;padding:12px 4px;border:0;background:transparent;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 체크리스트: 체크하면 이 기기에 저장된다 */
+.check-row{position:relative;display:flex;align-items:flex-start;gap:12px;padding:12px var(--pad);line-height:1.5;cursor:pointer}
+.check-row input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+.check-box{flex:none;width:22px;height:22px;margin-top:1px;border:1.5px solid var(--rule);border-radius:8px;background:var(--card)}
+.check-box::after{content:"";display:block;width:6px;height:11px;margin:4px auto 0;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0}
+.check-row input:checked+.check-box{border-color:var(--accent);background:var(--accent)}
+.check-row input:checked+.check-box::after{opacity:1}
+.check-row input:focus-visible+.check-box{outline:2px solid var(--accent);outline-offset:2px}
+.check-text{flex:1;min-width:0}
+.check-row.done .check-text{color:var(--muted);text-decoration:line-through}
+.check-note{display:block;color:var(--muted);font-size:var(--fs-s)}
+
+/* 아래 고정 탭 바: 바닥에 딱 붙인다. 둥근 모서리 없이 위쪽 가는 선 하나, 홈 바 영역만큼 안쪽 여백. 탭 개수만큼 똑같이 나눈다 */
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:0 max(0px,calc((100% - 720px)/2)) env(safe-area-inset-bottom,0px);border-top:1px solid var(--line);background:var(--card)}
+nav button{display:flex;min-height:60px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:var(--muted);font-size:var(--fs-s);font-weight:700}
+nav button svg{width:21px;height:21px}
+nav button.on{color:var(--accent)}
+/* 읽는 도중에 새 일정이 올라왔을 때만 탭 바 위에 뜬다 */
+.fresh{position:fixed;z-index:21;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));min-height:44px;padding:8px 24px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;box-shadow:var(--shadow);transform:translateX(-50%)}
+
+@media(min-width:700px){.day-strip{grid-template-columns:repeat(var(--cols-wide,7),minmax(0,1fr))}}
+/* 태블릿·넓은 화면. 휴대폰(760px 미만)은 그대로 둔다 */
+/* 760px 이상(세로 태블릿): 카드 안쪽 여백을 넓히고, 사진 있는 일정 카드는 글 왼쪽 · 사진 오른쪽 */
+@media(min-width:760px){
+:root{--pad:24px}
+.stop:has(>.stop-media){display:grid;grid-template-columns:minmax(0,1fr) 40%;column-gap:24px;align-items:start}
+.stop:has(>.stop-media)>*{grid-column:1}
+.stop:has(>.stop-media)>.stop-media{grid-column:2;grid-row:1/span 4}
+.stop:has(>.stop-media)>.stop-media.two{grid-template-columns:minmax(0,1fr)}
+.stop:has(>.stop-media)>.stop-media.one .stop-photo{aspect-ratio:4/3}
+.stop:has(>.stop-media)>.stop-foot{align-self:end}
+.stop:has(>.stop-media)>.stop-more{grid-column:1/-1}
+}
+/* 1000px 이상(가로 태블릿·컴퓨터): 본문 폭 1100px. 장소·맛집·정보의 ＋ 줄은 2열(펼친 줄은 한 줄 전체), 펼친 내용은 글 왼쪽 · 사진 오른쪽 */
+@media(min-width:1000px){
+.shell{max-width:1100px}
+nav{padding-left:max(0px,calc((100% - 1100px)/2));padding-right:max(0px,calc((100% - 1100px)/2))}
+.main{padding-left:24px;padding-right:24px}
+.fold-card:has(>.fold){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fold-card:has(>.fold)>.fold-head{grid-column:1/-1;border-bottom:0}
+.fold-card:has(>.fold)>.fold{border-top:1px solid var(--line);box-shadow:1px 0 0 var(--line)}
+.fold-card:has(>.fold)>.fold.open{grid-column:1/-1;box-shadow:inset 3px 0 0 var(--accent)}
+.fold-body:has(>.ph:first-child:not(.portrait)){display:grid;grid-template-columns:minmax(0,1fr) 40%;column-gap:24px;align-items:start}
+.fold-body:has(>.ph:first-child:not(.portrait))>*{grid-column:1}
+.fold-body:has(>.ph:first-child:not(.portrait))>.ph:first-child{grid-column:2;grid-row:1/span 40;aspect-ratio:4/3;margin-bottom:0}
+.fold-body:has(>.ph:first-child:not(.portrait))>.ph:first-child+*{margin-top:0}
+.fold-body>*{max-width:720px}
+}

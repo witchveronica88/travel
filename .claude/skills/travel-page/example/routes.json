@@ -1,0 +1,11 @@
+{
+"bazaar>sehzade":{"walk":10,"transit":10,"car":14},
+"bridge>bazaar":{"walk":9,"transit":9,"car":10},
+"hotel>bridge":{"walk":29,"transit":14,"car":9},
+"hotel>loti":{"walk":84,"transit":31,"car":24},
+"ist>hotel":{"walk":960,"car":45},
+"loti>mehmet":{"walk":97,"transit":32,"car":26},
+"mehmet>hotel":{"walk":18,"transit":21,"car":18},
+"sehzade>hotel":{"walk":41,"transit":36,"car":16},
+"sehzade>loti":{"walk":98,"transit":38,"car":30}
+}

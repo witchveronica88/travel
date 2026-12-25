@@ -1,4 +1,4 @@
-/* 일정을 고친 뒤 돌리는 점검: node .claude/skills/travel-page/audit.js istanbul
+/* 일정을 고친 뒤 돌리는 점검: node .claude/skills/travel-page/old/audit.js istanbul
    1) 장소·맛집 카드의 일정 날짜 표시가 실제 일정 카드 연결과 같은지
    2) 일정 카드의 "시각 + 체류 = 다음 이동 시각", 이동 시각 ≤ 다음 도착 시각인지
    3) 카드와 카드 사이에 이동 글(`move`)이 있는지 — 없으면 카드끼리 붙어 보인다(첫 카드는 예외)
@@ -10,13 +10,13 @@
    9) 가로 스크롤이 없는지(360px) · 스크립트 오류가 없는지
    두 번째 인자로 날 id(예: d1028)를 주면 그날부터만 본다. 첫 카드(아침 자유시간)와 날짜가 넘어가는 칸은 건너뛴다(날 id를 주면 장소 날짜 대조는 생략).
    경고가 나오면 그 날을 처음부터 다시 읽고 고친다. 경고가 없어도 글 속 날짜·동행·준비물은 직접 읽어 본다. */
-const { chromium } = require('playwright');
+const chromium = require('../browser.js')();
 (async () => {
   const dir = process.argv[2] || 'istanbul', fromDay = process.argv[3] || '';
   const browser = await chromium.launch();
   const page = await (await browser.newContext({ viewport: { width: 360, height: 780 } })).newPage();
   const errs = []; page.on('pageerror', e => errs.push(e.message));
-  await page.goto('file://' + process.cwd() + '/' + dir + '/index.html'); await page.waitForTimeout(500);
+  await page.goto('file://' + require('path').resolve(__dirname, '../../../..', dir, 'index.html')); await page.waitForTimeout(500);
   const warn = await page.evaluate(fromDay => {
     const out = [], actual = {};
     const hm = t => { const m = String(t || '').match(/(\d{1,2}):(\d{2})/g); if (!m) return null; const x = m[m.length - 1].split(':'); return +x[0] * 60 + +x[1]; };
